@@ -24,4 +24,32 @@ public class StudentService {
         students.put(id, student);
         return student;
     }
+
+    // Read student by ID
+    public Student get(Integer id) {
+       return students.get(id);
+    }
+
+    // delete student by ID
+    public String delete(Integer id){
+        if(students.containsKey(id)){
+            students.remove(id);
+            return "Student with ID " + id + " deleted successfully.";
+        } else {
+            return "Student with ID " + id + " not found.";
+        }
+    }
+
+    // Update student by ID
+    public Student update(Integer id, Student updatedStudent) {
+        if (students.containsKey(id)) {
+            updatedStudent.setId(id);
+            students.put(id, updatedStudent);
+            return updatedStudent;
+        } else {
+            return null;
+        }
+    }
+
+    
 }
